@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>OAuth callback</title>
+<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem}pre{background:#f3f3f3;padding:.75rem;white-space:pre-wrap;word-break:break-all}</style>
+</head><body>
+<h1>Authorization callback</h1>
+<p id="msg">Copy the code below back to the assistant within a few minutes (it expires quickly).</p>
+<h2>code</h2><pre id="code">(none)</pre>
+<h2>state</h2><pre id="state">(none)</pre>
+<h2>Full URL</h2><pre id="url"></pre>
+<script>
+var p=new URLSearchParams(location.search);
+document.getElementById('code').textContent=p.get('code')||'(none)';
+document.getElementById('state').textContent=p.get('state')||'(none)';
+document.getElementById('url').textContent=location.href;
+if(p.get('error')){document.getElementById('msg').textContent='Error: '+p.get('error')+' '+(p.get('error_description')||'');}
+</script>
+</body></html>
